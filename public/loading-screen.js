@@ -29,8 +29,8 @@
   var CELL_ANIM_MS = 300;
   var SLOW_LOAD_MS = 20000;
   var HEART_FILL = "#f43f5e"; // rose-500
-  var LOGO_LIGHT = "#059669"; // emerald-600
-  var LOGO_DARK = "#047857"; // emerald-700
+  var LOGO_LIGHT = "#4167c0"; // Sraisth blue
+  var LOGO_DARK = "#344f9a"; // Sraisth blue, darker
   var R = 0.3;
 
   var HEART_PATTERN = [

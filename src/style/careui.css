@@ -13,18 +13,31 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
+  /* Sraisth brand blue (#4167c0 ~ 600), hue from the Logo Guidelines */
+  --color-sraisth-50: oklch(0.97 0.014 266);
+  --color-sraisth-100: oklch(0.932 0.032 266);
+  --color-sraisth-200: oklch(0.882 0.059 266);
+  --color-sraisth-300: oklch(0.809 0.095 266);
+  --color-sraisth-400: oklch(0.707 0.13 266);
+  --color-sraisth-500: oklch(0.623 0.15 266);
+  --color-sraisth-600: oklch(0.546 0.15 266);
+  --color-sraisth-700: oklch(0.488 0.14 266);
+  --color-sraisth-800: oklch(0.424 0.12 266);
+  --color-sraisth-900: oklch(0.379 0.09 266);
+  --color-sraisth-950: oklch(0.282 0.06 266);
+
   /* Primary palette */
-  --primary-50: var(--color-emerald-50);
-  --primary-100: var(--color-emerald-100);
-  --primary-200: var(--color-emerald-200);
-  --primary-300: var(--color-emerald-300);
-  --primary-400: var(--color-emerald-400);
-  --primary-500: var(--color-emerald-500);
-  --primary-600: var(--color-emerald-600);
-  --primary-700: var(--color-emerald-700);
-  --primary-800: var(--color-emerald-800);
-  --primary-900: var(--color-emerald-900);
-  --primary-950: var(--color-emerald-950);
+  --primary-50: var(--color-sraisth-50);
+  --primary-100: var(--color-sraisth-100);
+  --primary-200: var(--color-sraisth-200);
+  --primary-300: var(--color-sraisth-300);
+  --primary-400: var(--color-sraisth-400);
+  --primary-500: var(--color-sraisth-500);
+  --primary-600: var(--color-sraisth-600);
+  --primary-700: var(--color-sraisth-700);
+  --primary-800: var(--color-sraisth-800);
+  --primary-900: var(--color-sraisth-900);
+  --primary-950: var(--color-sraisth-950);
 
   --radius: 0.625rem;
 

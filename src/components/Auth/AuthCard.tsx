@@ -31,7 +31,7 @@ const CORNER_PIXELS = [
     ],
   },
   {
-    fill: "#10b981",
+    fill: "#4167c0",
     opacity: 0.1,
     cells: [
       [108, 0],

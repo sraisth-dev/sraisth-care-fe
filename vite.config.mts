@@ -489,8 +489,8 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
           globIgnores: ["**/node_modules/**/*", "runtime-env.js"],
         },
         manifest: {
-          name: "Care",
-          short_name: "Care",
+          name: "Sraisth Health",
+          short_name: "Sraisth",
           background_color: "#ffffff",
           theme_color: "#ffffff",
           display: "standalone",

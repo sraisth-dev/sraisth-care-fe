@@ -22,7 +22,7 @@ export function FacilityHomeCover({
 }: FacilityHomeCoverProps) {
   const { t } = useTranslation();
   return (
-    <div className="group rounded-2xl relative h-64 w-full bg-linear-to-br from-emerald-400 via-emerald-500 to-emerald-600">
+    <div className="group rounded-2xl relative h-64 w-full bg-linear-to-br from-primary-400 via-primary-500 to-primary-600">
       {facilityData.read_cover_image_url ? (
         <>
           <img
