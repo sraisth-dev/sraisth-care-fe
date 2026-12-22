@@ -1,0 +1,42 @@
+# Dev frontend (sraisth/brand → https://health-dev.sraisth.com): build, then deploy the Cloudflare Worker that
+# serves the build and proxies /api/* to Cloud Run. Secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit),
+# CLOUDFLARE_ACCOUNT_ID. Fictional data only (sraisth ADR 0002, 0011).
+name: Deploy dev frontend
+
+on:
+  push:
+    branches: [sraisth/brand]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - name: Build
+        run: npm run build
+        env:
+          REACT_CARE_API_URL: https://health-dev.sraisth.com
+      - name: Deploy Worker
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Add repo secret CLOUDFLARE_API_TOKEN (Cloudflare: Workers Scripts Edit)"; exit 1; fi
+          npx --yes wrangler@4 deploy --config deploy/dev-edge/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Smoke test
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://health-dev.sraisth.com/login)
+          echo "login page: $code"; test "$code" = 200

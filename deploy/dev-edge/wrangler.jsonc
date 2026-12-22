@@ -1,0 +1,14 @@
+// Dev edge: serves the CARE frontend build and forwards /api/* to the Cloud Run backend.
+// dev environment: fictional data only. Deployed by .github/workflows/deploy-dev.yml on push to sraisth/brand.
+{
+  "name": "sraisth-health-dev",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../../build",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [{ "pattern": "health-dev.sraisth.com", "custom_domain": true }],
+  "vars": { "API_ORIGIN": "https://care-dev-891162226607.asia-southeast1.run.app" }
+}
