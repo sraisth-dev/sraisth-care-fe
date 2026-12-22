@@ -1,6 +1,6 @@
 # Dev frontend (sraisth/brand → https://health-dev.sraisth.com): build, then deploy the Cloudflare Worker that
-# serves the build and proxies /api/* to Cloud Run. Secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit),
-# CLOUDFLARE_ACCOUNT_ID. Fictional data only (sraisth ADR 0002, 0011).
+# serves the build and proxies /api/* to Cloud Run. Environment `dev` secrets: CLOUDFLARE_API_TOKEN (Workers Scripts:
+# Edit), CLOUDFLARE_ACCOUNT_ID. Fictional data only (sraisth ADR 0002, 0011).
 name: Deploy dev frontend
 
 on:
@@ -15,6 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: dev # the Cloudflare secrets live here; only sraisth/brand may use this environment
     permissions:
       contents: read
     steps:
@@ -31,7 +32,7 @@ jobs:
           REACT_CARE_API_URL: https://health-dev.sraisth.com
       - name: Deploy Worker
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Add repo secret CLOUDFLARE_API_TOKEN (Cloudflare: Workers Scripts Edit)"; exit 1; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Add CLOUDFLARE_API_TOKEN to environment dev (Cloudflare: Workers Scripts Edit)"; exit 1; fi
           npx --yes wrangler@4 deploy --config deploy/dev-edge/wrangler.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
