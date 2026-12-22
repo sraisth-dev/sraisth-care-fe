@@ -208,6 +208,18 @@
   --color-emerald-800: var(--color-cyan-800);
   --color-emerald-900: var(--color-cyan-900);
   --color-emerald-950: var(--color-cyan-950);
+  /* primary is the Sraisth scale, so remap it like emerald */
+  --color-sraisth-50: var(--color-cyan-50);
+  --color-sraisth-100: var(--color-cyan-100);
+  --color-sraisth-200: var(--color-cyan-200);
+  --color-sraisth-300: var(--color-cyan-300);
+  --color-sraisth-400: var(--color-cyan-400);
+  --color-sraisth-500: var(--color-cyan-500);
+  --color-sraisth-600: var(--color-cyan-600);
+  --color-sraisth-700: var(--color-cyan-700);
+  --color-sraisth-800: var(--color-cyan-800);
+  --color-sraisth-900: var(--color-cyan-900);
+  --color-sraisth-950: var(--color-cyan-950);
 }
 
 [data-theme="protanopia"]:not(.dark) {
@@ -277,6 +289,18 @@
   --color-emerald-800: var(--color-orange-800);
   --color-emerald-900: var(--color-orange-900);
   --color-emerald-950: var(--color-orange-950);
+  /* primary is the Sraisth scale, so remap it like emerald */
+  --color-sraisth-50: var(--color-orange-50);
+  --color-sraisth-100: var(--color-orange-100);
+  --color-sraisth-200: var(--color-orange-200);
+  --color-sraisth-300: var(--color-orange-300);
+  --color-sraisth-400: var(--color-orange-400);
+  --color-sraisth-500: var(--color-orange-500);
+  --color-sraisth-600: var(--color-orange-600);
+  --color-sraisth-700: var(--color-orange-700);
+  --color-sraisth-800: var(--color-orange-800);
+  --color-sraisth-900: var(--color-orange-900);
+  --color-sraisth-950: var(--color-orange-950);
 }
 
 [data-theme="tritanopia"]:not(.dark) {
