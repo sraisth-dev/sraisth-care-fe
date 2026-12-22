@@ -9,6 +9,7 @@ export const LocalStorageKeys = {
   patientTokenKey: "care_patient_token",
   selectedPatientKey: "care_selected_patient",
   loginPreference: "care_login_preference",
+  lastFacility: "sraisth_last_facility", // tenancy M5: clinic for pages without a facility in the URL
 };
 
 export const GENDER_TYPES = [

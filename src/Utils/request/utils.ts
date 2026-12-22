@@ -81,9 +81,23 @@ export function makeHeaders(
   const authorizationHeader = getAuthorizationHeader();
   if (authorizationHeader && !noAuth) {
     headers.set("Authorization", authorizationHeader);
+    const facilityId = currentFacilityId();
+    if (facilityId) headers.set("X-Facility", facilityId);
   }
 
   return headers;
+}
+
+const FACILITY_PATH = /^\/facility\/([0-9a-f-]{36})(?:\/|$)/i;
+
+/**
+ * Sraisth tenancy (M5): the facility whose clinic the API should show. The one in the URL, else the last one
+ * visited. The API only accepts facilities the user belongs to, so this can narrow access, never widen it.
+ */
+export function currentFacilityId(): string | null {
+  const id = window.location.pathname.match(FACILITY_PATH)?.[1];
+  if (id) localStorage.setItem(LocalStorageKeys.lastFacility, id);
+  return id ?? localStorage.getItem(LocalStorageKeys.lastFacility);
 }
 
 export function getAuthorizationHeader() {

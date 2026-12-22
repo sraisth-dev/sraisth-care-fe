@@ -233,6 +233,7 @@ export default function AuthUserProvider({ children }: Props) {
         setAccessToken(data.access);
         localStorage.setItem(LocalStorageKeys.accessToken, data.access);
         localStorage.setItem(LocalStorageKeys.refreshToken, data.refresh);
+        localStorage.removeItem(LocalStorageKeys.lastFacility); // may be another user's clinic
         // Credentials are accepted — a draft left at the login form by a
         // DIFFERENT account (e.g. a session expiry on a shared machine)
         // must not survive into this session. A draft belonging to the
@@ -256,6 +257,7 @@ export default function AuthUserProvider({ children }: Props) {
       setAccessToken(data.access);
       localStorage.setItem(LocalStorageKeys.accessToken, data.access);
       localStorage.setItem(LocalStorageKeys.refreshToken, data.refresh);
+      localStorage.removeItem(LocalStorageKeys.lastFacility); // may be another user's clinic
       // Same rule as the direct JWT success branch above — the 2FA step
       // just completed, so this is the first point credentials are fully
       // accepted.
@@ -313,6 +315,7 @@ export default function AuthUserProvider({ children }: Props) {
       localStorage.removeItem(LocalStorageKeys.accessToken);
       localStorage.removeItem(LocalStorageKeys.refreshToken);
       localStorage.removeItem(LocalStorageKeys.patientTokenKey);
+      localStorage.removeItem(LocalStorageKeys.lastFacility);
       if (clearDrafts) clearQuestionnaireFillDrafts();
       setAccessToken(null);
       setPatientToken(null);
